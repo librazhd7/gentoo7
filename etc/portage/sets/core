@@ -8,7 +8,6 @@ app-crypt/tpm2-tools
 app-crypt/tpm2-tss
 app-editors/nano
 app-editors/vim
-app-editors/zed
 app-emulation/libvirt
 app-emulation/punes
 app-emulation/qemu
