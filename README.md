@@ -509,6 +509,9 @@ echo "ntsync" | doas tee /etc/modules-load.d/ntsync.conf
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://ollama.com/install.sh | sh
 curl -fsSL https://tailscale.com/install.sh | sh
+
+#
+curl -f https://zed.dev/install.sh | sh
 ```
 
 > [!TIP]
@@ -528,7 +531,7 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 > to uninstall unused dependencies: `flatpak --user uninstall --unused`                     \
 > to check for flatpak updates: `flatpak --user update`
 
-### msi-ec
+### msi-ec (not persistent)
 ```
 #
 git clone https://github.com/BeardOverflow/msi-ec.git
