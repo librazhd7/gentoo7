@@ -121,8 +121,8 @@
 ### fdisk[^1] (gpt)[^2]
 | device           | alloc      | type      | fs    |
 |------------------|------------|-----------|-------|
-| `/dev/nvme0n1p1` | 2gb        | efi (1)   | fat32 |
-| `/dev/nvme0n1p2` | 474.92gb   | lvm (44)  | xfs   |
+| `/dev/nvme0n1p1` | 1gb        | efi (1)   | fat32 |
+| `/dev/nvme0n1p2` | 475.94gb   | lvm (44)  | xfs   |
 
 > [!TIP]
 > to locate/print block device attributes: `blkid`                            \
@@ -143,9 +143,9 @@ lvcreate -L 12G tux -n swap
 mkswap /dev/mapper/tux-swap
 swapon /dev/mapper/tux-swap
 
-# 80% of ssd reserved for thin pool with 2gb metadata in mind:
-lvcreate --type thin-pool --poolmetadatasize 2G -l 80%VG -n thin tux
-lvcreate -V368.7G --thinpool tux/thin -n root
+#
+lvcreate --type thin-pool --poolmetadatasize 1G --chunksize 256K -l 80%VG -n thin tux
+lvcreate -V380G --thinpool tux/thin -n root
 
 #
 mkfs.xfs -m finobt=1,reflink=1,rmapbt=1 /dev/mapper/tux-root
