@@ -144,8 +144,8 @@ mkswap /dev/mapper/tux-swap
 swapon /dev/mapper/tux-swap
 
 #
-lvcreate --type thin-pool --poolmetadatasize 1G --chunksize 256K -l 80%VG -n thin tux
-lvcreate -V380G --thinpool tux/thin -n root
+lvcreate -l 80%FREE --poolmetadatasize 1G --chunksize 256K -T tux/thin
+lvcreate -V420G -T tux/thin -n root
 
 #
 mkfs.xfs -m finobt=1,reflink=1,rmapbt=1 /dev/mapper/tux-root
