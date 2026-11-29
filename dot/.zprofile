@@ -37,7 +37,6 @@ export GLFW_IM_MODULE="ibus"
 
 #
 export LIBVA_DRIVER_NAME="nvidia"
-export VDPAU_DRIVER="nvidia"
 
 #
 export SDL_AUDIODRIVER="pipewire"
