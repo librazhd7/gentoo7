@@ -35,10 +35,10 @@ kde-plasma/plasma-workspace appstream flatpak networkmanager
 kde-plasma/kwin activities gamepad lock
 media-fonts/corefonts tahoma
 media-libs/openal pipewire
-media-video/ffmpeg cuda-clang lame lzma nvenc openssl opus qsv speex svt-av1 v4l vdpau vpx x264 x265
+media-video/ffmpeg cuda-clang lame lzma nvenc openssl opus qsv speex svt-av1 v4l vpx x264 x265
 media-video/obs-studio nvenc v4l
 media-video/pipewire echo-cancel extra ffmpeg pipewire-alsa sound-server v4l
-net-misc/moonlight cuda-clang vdpau
+net-misc/moonlight cuda-clang
 net-misc/networkmanager iwd nftables -bluetooth -modemmanager -ppp -wext
 net-misc/sunshine cuda kde pipewire svt-av1 trayicon x264 x265
 net-print/hplip kde scanner
