@@ -52,7 +52,6 @@ media-libs/openal
 media-plugins/gst-plugins-libav
 media-plugins/gst-plugins-meta
 media-sound/easyeffects
-media-sound/qpwgraph
 media-video/libva-utils
 media-video/obs-studio
 media-video/pipewire
