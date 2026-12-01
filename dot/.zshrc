@@ -1,34 +1,36 @@
-# prepend user-local, rust (cargo), and local system binary directories to $PATH
+# prepend user-local, cargo, and system-wide binary directories to the executable search path
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:$PATH"
 
-# initialize nvm and load it's shell completions
+# define the nvm installation directory and initialize node version management
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+# load nvm shell completions when the completion script is available
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-# path to 'oh my zsh' installation
+# define the oh my zsh installation directory for framework and plugin discovery
 export ZSH="$HOME/.oh-my-zsh"
 
-# echo $RANDOM_THEME to know which specific theme loaded if set to 'random'
-# list of themes: https://github.com/ohmyzsh/ohmyzsh/wiki/themes
+# select the minimal oh my zsh prompt theme
 ZSH_THEME="minimal"
 
-# change the auto-update behavior to reminder when it's time
+# replace automatic framework updates with periodic update notifications
 zstyle ':omz:update' mode reminder
 
-# disable marking untracked files under vcs as dirty.
+# exclude untracked files from vcs dirty-state checks to reduce status evaluation overhead
 DISABLE_UNTRACKED_FILES_DIRTY="true"
 
-# standard plugins can be found in $ZSH/plugins/
-# custom plugins may be added to $ZSH_CUSTOM/plugins/
+# load emoji, git, and kitty integrations through oh my zsh's plugin framework
 plugins=(emoji git kitty)
 
-# enabling portage completions and gentoo prompt for zsh
-autoload -U compinit promptinit
-compinit
-promptinit; prompt gentoo
-
-# enabling cache for the completions for zsh
+# enable persistent completion caching to reduce repeated completion lookup overhead
 zstyle ':completion::complete:*' use-cache 1
 
-source $ZSH/oh-my-zsh.sh
+# initialize oh my zsh and load the configured theme, plugins, and framework integrations
+source "$ZSH/oh-my-zsh.sh"
+
+# initialize command completion and apply the gentoo prompt after framework initialization
+autoload -U compinit promptinit
+compinit
+promptinit
+prompt gentoo
