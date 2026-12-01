@@ -1,13 +1,38 @@
+# force-enable uefi runtime services for nvram/efibootmgr access
 efi=runtime
+
+# lvm logical volume for root filesystem; mount read-only initially for safe fsck
 root=/dev/mapper/tux-root ro
+
+# enable continuous async trim/discard on root ssd/nvme
 rootflags=discard
+
+# non-systemd (busybox/genkernel) syntax to unlock luks container (unused in systemd initramfs)
 #cryptdevice=UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:root
+
+# systemd-cryptsetup syntax specifying uuid of luks container to unlock at boot
 #rd.luks.uuid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+
+# pass trim/discard commands through luks encryption layer to underlying ssd/nvme
 #rd.luks.options=discard
+
+# enable compressed in-ram swap cache before pages hit disk swap
 zswap.enabled=1
+
+# use zstd algorithm for fast, high-ratio zswap page compression
 zswap.compressor=zstd
+
+# cap zswap compressed ram pool at 20% of total physical ram
 zswap.max_pool_percent=20
+
+# resume zswap writes once pool usage drops below 80% of max_pool_percent
 zswap.accept_threshold_percent=80
+
+# allow kernel shrinker to proactively evict cold zswap pages to disk swap
 zswap.shrinker_enabled=1
+
+# force native gpu driver backlight control instead of legacy acpi/vendor interfaces
 #acpi_backlight=native
+
+# initialize apparmor linux security module and set it as active primary lsm
 apparmor=1 security=apparmor
