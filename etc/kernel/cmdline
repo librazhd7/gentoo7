@@ -1,10 +1,10 @@
-# expose uefi runtime services for firmware nvram access and efibootmgr operations
+# enable uefi runtime services for firmware variable access and efibootmgr operations
 efi=runtime
 
-# identify the root lvm logical volume and mount read-only for initial filesystem checks
+# identify the root lvm logical volume and mount it read-only for initial filesystem checks
 root=/dev/mapper/tux-root ro
 
-# enable continuous filesystem discard (trim) for ssd/nvme storage reclamation
+# enable continuous filesystem discard (trim) for underlying ssd/nvme storage
 rootflags=discard
 
 # legacy initramfs syntax for unlocking a luks container and mapping it as root (non-systemd)
@@ -13,22 +13,22 @@ rootflags=discard
 # instruct systemd-based initramfs to unlock the luks container identified by its uuid
 #rd.luks.uuid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 
-# permit discard (trim) passthrough through the luks encryption layer to underlying storage
+# enable discard (trim) passthrough through the luks encryption layer to underlying storage
 #rd.luks.options=discard
 
-# enable compressed ram caching for anonymous pages before they are written to swap
+# enable compressed ram caching for anonymous pages before they reach backing swap
 zswap.enabled=1
 
 # use zstandard compression to balance zswap compression ratio and processing overhead
 zswap.compressor=zstd
 
-# limit zswap's maximum memory pool to 20% of total physical ram
+# limit the maximum zswap memory pool to 20% of total physical ram
 zswap.max_pool_percent=20
 
 # resume accepting new pages when zswap pool utilization falls below 80% of its maximum
 zswap.accept_threshold_percent=80
 
-# allow memory reclaim to evict cold zswap entries to backing swap under pressure
+# allow memory reclaim to evict cold zswap entries to backing swap under memory pressure
 zswap.shrinker_enabled=1
 
 # prefer native gpu driver backlight control over legacy acpi or vendor-specific interfaces
