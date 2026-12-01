@@ -1,11 +1,9 @@
 # prepend user-local, cargo, and system-wide binary directories to the executable search path
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:$PATH"
 
-# define the nvm installation directory and initialize node version management
+# initialize nvm and load its shell completions when available
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-
-# load nvm shell completions when the completion script is available
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 # define the oh my zsh installation directory for framework and plugin discovery
