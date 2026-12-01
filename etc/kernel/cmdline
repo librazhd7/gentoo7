@@ -1,38 +1,38 @@
-# force-enable uefi runtime services for nvram/efibootmgr access
+# expose uefi runtime services for firmware nvram access and efibootmgr operations
 efi=runtime
 
-# lvm logical volume for root filesystem; mount read-only initially for safe fsck
+# identify the root lvm logical volume and mount read-only for initial filesystem checks
 root=/dev/mapper/tux-root ro
 
-# enable continuous async trim/discard on root ssd/nvme
+# enable continuous filesystem discard (trim) for ssd/nvme storage reclamation
 rootflags=discard
 
-# non-systemd (busybox/genkernel) syntax to unlock luks container (unused in systemd initramfs)
+# legacy initramfs syntax for unlocking a luks container and mapping it as root (non-systemd)
 #cryptdevice=UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:root
 
-# systemd-cryptsetup syntax specifying uuid of luks container to unlock at boot
+# instruct systemd-based initramfs to unlock the luks container identified by its uuid
 #rd.luks.uuid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 
-# pass trim/discard commands through luks encryption layer to underlying ssd/nvme
+# permit discard (trim) passthrough through the luks encryption layer to underlying storage
 #rd.luks.options=discard
 
-# enable compressed in-ram swap cache before pages hit disk swap
+# enable compressed ram caching for anonymous pages before they are written to swap
 zswap.enabled=1
 
-# use zstd algorithm for fast, high-ratio zswap page compression
+# use zstandard compression to balance zswap compression ratio and processing overhead
 zswap.compressor=zstd
 
-# cap zswap compressed ram pool at 20% of total physical ram
+# limit zswap's maximum memory pool to 20% of total physical ram
 zswap.max_pool_percent=20
 
-# resume zswap writes once pool usage drops below 80% of max_pool_percent
+# resume accepting new pages when zswap pool utilization falls below 80% of its maximum
 zswap.accept_threshold_percent=80
 
-# allow kernel shrinker to proactively evict cold zswap pages to disk swap
+# allow memory reclaim to evict cold zswap entries to backing swap under pressure
 zswap.shrinker_enabled=1
 
-# force native gpu driver backlight control instead of legacy acpi/vendor interfaces
+# prefer native gpu driver backlight control over legacy acpi or vendor-specific interfaces
 #acpi_backlight=native
 
-# initialize apparmor linux security module and set it as active primary lsm
+# initialize apparmor during early boot and select it as the active primary linux security module
 apparmor=1 security=apparmor
