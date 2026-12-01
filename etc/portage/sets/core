@@ -26,6 +26,7 @@ app-portage/gentoolkit
 app-shells/gentoo-zsh-completions
 app-shells/zsh
 app-shells/zsh-completions
+app-text/tree
 dev-build/cmake
 dev-build/ninja
 dev-java/openjdk-bin
