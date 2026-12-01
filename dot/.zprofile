@@ -1,15 +1,24 @@
 #!/bin/zsh
 
+# initialize the per-user runtime directory when no session manager provides one
 #if [ -z "$XDG_RUNTIME_DIR" ]; then
-#  export XDG_RUNTIME_DIR=/run/user/$(id -u)
-#  if ! [ -d "$XDG_RUNTIME_DIR" ]; then
-#    mkdir -pm 0700 "$XDG_RUNTIME_DIR"
-#  fi
+#  export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 #fi
 
-#if [ ${LOGNAME} ]; then
-#  export XDG_CACHE_HOME=/run/user/$(id -u)/cache
+# create the runtime directory with restrictive permissions when absent
+#if [ ! -d "$XDG_RUNTIME_DIR" ]; then
+#  mkdir -p -m 0700 "$XDG_RUNTIME_DIR"
 #fi
+
+# validate runtime directory ownership and enforce restrictive permissions
+#if [ -d "$XDG_RUNTIME_DIR" ] && [ "$(stat -c '%u' "$XDG_RUNTIME_DIR" 2>/dev/null)" = "$(id -u)" ]; then
+#  chmod 0700 "$XDG_RUNTIME_DIR"
+#else
+#  unset XDG_RUNTIME_DIR
+#fi
+
+# retain the default persistent user cache directory
+#export XDG_CACHE_HOME="$HOME/.cache"
 
 #if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
 #  exec startx
