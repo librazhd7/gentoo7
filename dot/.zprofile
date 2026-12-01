@@ -17,30 +17,32 @@
 #  exec start-hyprland
 #fi
 
-# prevent blank/gray windows in java swing/awt apps on wayland and tiling wm's
+# prevent blank or gray java swing/awt windows caused by non-reparenting wayland compositors
 export _JAVA_AWT_WM_NONREPARENTING="1"
 
-# prefer native wayland for gtk3/gtk4 apps, falling back to xwayland if unsupported
+# prefer native wayland rendering for gtk applications with xwayland fallback
 export GDK_BACKEND="wayland,x11,*"
 
-# use ibus input method framework for glfw apps (e.g., kitty)
+# route glfw text input through ibus for consistent input method integration
 export GLFW_IM_MODULE="ibus"
 
-# route sdl audio through pipewire and prefer native wayland video with x11 fallback
+# use pipewire for sdl audio output
 export SDL_AUDIODRIVER="pipewire"
+
+# prefer native wayland video output with xwayland compatibility fallback
 export SDL_VIDEODRIVER="wayland,x11"
 
-# enable Linux kernel ntsync primitives for lower cpu overhead in wine/proton games
+# enable linux kernel ntsync synchronization primitives for reduced wine/proton overhead
 export PROTON_USE_NTSYNC="1"
 export WINE_NT_SYNC="1"
 
-# force qt applications to use native wayland, falling back to xcb (xwayland)
+# prefer native wayland rendering for qt applications with xcb fallback through xwayland
 export QT_QPA_PLATFORM="wayland;xcb"
 
-# prevent black screens/flickering in 'webkitgtk' apps
+# disable webkitgtk's dmabuf renderer to mitigate graphics corruption, flickering, and black screens
 export WEBKIT_DISABLE_DMABUF_RENDERER="1"
 
-# keep commented unless using a bare wm
+# optionally define kde session identity variables when running outside a desktop environment
 #export XDG_CURRENT_DESKTOP="KDE"
 #export XDG_SESSION_DESKTOP="KDE"
 #export XDG_SESSION_TYPE="wayland"
