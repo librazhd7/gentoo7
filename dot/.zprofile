@@ -13,11 +13,9 @@
 
 #if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
 #  exec startx
+#  exec startplasma-wayland
+#  exec start-hyprland
 #fi
-
-#
-#dbus-run-session startplasma-wayland
-#dbus-run-session start-hyprland
 
 #
 #export __GLX_VENDOR_LIBRARY_NAME="nvidia"
@@ -43,7 +41,6 @@ export SDL_AUDIODRIVER="pipewire"
 export SDL_VIDEODRIVER="wayland,x11"
 
 #
-export QT_AUTO_SCREEN_SCALE_FACTOR="1"
 export QT_QPA_PLATFORM="wayland;xcb"
 
 #
