@@ -44,28 +44,24 @@ net-misc/sunshine cuda kde pipewire svt-av1 trayicon x264 x265
 net-print/hplip kde scanner
 sec-policy/apparmor-profiles minimal
 sys-apps/dbus apparmor audit
-sys-apps/flatpak seccomp
-sys-apps/fwupd seccomp tpm uefi
-#sys-apps/openrazer modules-compress
+sys-apps/fwupd tpm uefi
 sys-apps/systemd apparmor audit bpf boot cryptsetup tpm
-sys-apps/xdg-desktop-portal flatpak seccomp
+sys-apps/xdg-desktop-portal flatpak
 sys-auth/polkit kde
 sys-boot/limine -bios -bios-cd -bios-pxe -uefi-aarch64 -uefi-cd -uefi-ia32 -uefi-loongarch64 -uefi-riscv64
-sys-devel/gcc cet default-stack-clash-protection default-znow hardened lto pch pgo multilib
+sys-devel/gcc cet default-stack-clash-protection default-znow lto pch pgo multilib
 sys-firmware/intel-microcode hostonly
 sys-firmware/sof-firmware tools
 sys-fs/cryptsetup urandom
 sys-fs/lvm2 lvm nvme thin xfs
 sys-kernel/dracut dracut-cpio
 sys-kernel/gentoo-sources experimental symlink
-sys-kernel/gentoo-kernel hardened modules-compress
-sys-kernel/gentoo-kernel-bin modules-compress
 sys-kernel/installkernel dracut uki
 sys-kernel/linux-firmware compress-zstd deduplicate -bindist
 sys-libs/glibc audit cet clang hash-sysv-compat multilib stack-realign
 sys-process/audit io-uring
 x11-base/xwayland libei xcsecurity
-x11-drivers/nvidia-drivers kernel-open modules-compress powerd
+x11-drivers/nvidia-drivers kernel-open powerd
 
 #================================================================================================
 # package dependencies - ...
