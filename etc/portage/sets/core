@@ -45,6 +45,7 @@ games-arcade/supertux
 games-util/game-device-udev-rules
 games-util/steam-launcher
 gui-wm/gamescope
+mail-client/thunderbird-bin
 media-fonts/corefonts
 media-fonts/noto
 media-fonts/noto-cjk
