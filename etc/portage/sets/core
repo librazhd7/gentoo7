@@ -16,6 +16,7 @@ app-emulation/wine-staging
 app-emulation/winetricks
 app-eselect/eselect-repository
 app-i18n/fcitx
+app-i18n/fcitx-gtk
 app-misc/claude-desktop-official
 app-misc/fastfetch
 app-misc/github-desktop-bin
