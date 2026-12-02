@@ -32,7 +32,7 @@
 - [x] openrgb (__i2c__)
 - [x] qemu
 - [x] ~~samba~~
-- [x] ~~secure boot~~
+- [x] secure boot
 - [x] ssh
 - [x] systemd
 - [x] ~~tmpfs~~
