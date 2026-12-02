@@ -32,8 +32,8 @@ export _JAVA_AWT_WM_NONREPARENTING="1"
 # prefer native wayland rendering for gtk applications with xwayland fallback
 export GDK_BACKEND="wayland,x11,*"
 
-# route glfw text input through ibus for consistent input method integration
-export GLFW_IM_MODULE="ibus"
+# route glfw text input through fcitx5 for consistent input method integration
+export GLFW_IM_MODULE="fcitx"
 
 # use pipewire for sdl audio output
 export SDL_AUDIODRIVER="pipewire"
