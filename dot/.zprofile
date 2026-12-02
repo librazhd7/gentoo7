@@ -33,7 +33,7 @@ export _JAVA_AWT_WM_NONREPARENTING="1"
 export GDK_BACKEND="wayland,x11,*"
 
 # route glfw text input through fcitx5 for consistent input method integration
-export GLFW_IM_MODULE="fcitx"
+#export GLFW_IM_MODULE="fcitx"
 
 # use pipewire for sdl audio output
 export SDL_AUDIODRIVER="pipewire"
