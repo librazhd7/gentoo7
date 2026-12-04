@@ -15,7 +15,8 @@
 - [x] ~amd64
 - [x] apparmor (__selinux__ planned in the future)
 - [x] bluetooth
-- [x] dracut
+- [x] dracut (__uki__)
+- [x] dkms (__msi-ec__)
 - [x] flatpak
 - [x] gaming (__gamescope__/__steam__/__wine__)
 - [x] guru
@@ -23,7 +24,6 @@
 - [x] kernel
 - [x] limine
 - [x] lvm thin provisioning (__xfs__)
-- [x] msi-ec
 - [x] networking
 - [x] pipewire
 - [x] portage optimizations
@@ -32,12 +32,10 @@
 - [x] openrgb (__i2c__)
 - [x] qemu
 - [x] ~~samba~~
-- [x] secure boot
+- [x] secureboot
 - [x] ssh
 - [x] systemd
 - [x] ~~tmpfs~~
-- [x] ~~tpm2~~
-- [x] uki
 - [x] wayland (__hyprland__/__kde__)
 - [x] xorg (__icewm__)
 - [x] zsh
