@@ -42,7 +42,6 @@ dev-util/nvidia-cuda-toolkit
 dev-util/vulkan-tools
 dev-vcs/git
 games-action/minecraft-launcher
-games-arcade/supertux
 games-util/game-device-udev-rules
 games-util/steam-launcher
 gui-wm/gamescope
@@ -66,6 +65,7 @@ net-firewall/nftables
 net-misc/moonlight
 net-misc/networkmanager
 net-misc/sunshine
+net-p2p/qbittorrent
 net-print/hplip
 net-vpn/tailscale
 net-wireless/bluez
