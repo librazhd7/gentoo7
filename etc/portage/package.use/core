@@ -34,6 +34,7 @@ kde-plasma/plasma-meta cups discover flatpak gtk oxygen-theme virtualkeyboard -b
 kde-plasma/plasma-workspace appstream flatpak networkmanager
 kde-plasma/kwin activities gamepad lock
 media-fonts/corefonts tahoma
+media-libs/noise-suppression-for-voice lv2
 media-libs/openal pipewire
 media-sound/easyeffects mda-lv2
 media-video/ffmpeg cuda-clang lame lzma nvenc openssl opus qsv speex svt-av1 v4l vpx x264 x265
