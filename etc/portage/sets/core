@@ -60,7 +60,7 @@ media-libs/gst-plugins-base
 media-libs/gst-plugins-good
 media-libs/gst-plugins-bad
 media-libs/gst-plugins-ugly
-media-plugins/gst-plugins-libav
+media-plugins/gst-plugins-meta
 media-sound/easyeffects
 media-video/libva-utils
 media-video/obs-studio
