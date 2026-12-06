@@ -35,7 +35,7 @@ kde-plasma/kwin activities gamepad lock
 media-fonts/corefonts tahoma
 media-libs/noise-suppression-for-voice lv2
 media-libs/openal pipewire
-media-plugins/gst-plugins-meta aac dts ffmpeg flac lame mp3 mpeg ogg opus theora v4l vorbis vpx wavpack x264
+media-plugins/gst-plugins-meta aac ffmpeg flac lame mp3 ogg opus taglib v4l vorbis vpx wavpack x264
 media-video/ffmpeg cuda-clang lame lzma nvenc openssl opus qsv speex svt-av1 v4l vpx x264 x265
 media-video/obs-studio nvenc v4l
 media-video/pipewire echo-cancel extra ffmpeg pipewire-alsa sound-server v4l
@@ -68,7 +68,7 @@ x11-drivers/nvidia-drivers kernel-open powerd
 # package dependencies - ...
 #================================================================================================
 media-gfx/sane-backends hp
-media-libs/libsdl2 fcitx kms pipewire
+media-libs/libsdl2 kms pipewire
 media-libs/libvpx postproc
 net-dns/avahi python
 net-libs/gnutls tools pkcs11
