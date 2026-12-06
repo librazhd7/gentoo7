@@ -22,7 +22,6 @@
 app-admin/doas persist
 app-emulation/wine-staging ffmpeg
 app-emulation/winetricks gui
-app-i18n/ibus appindicator libnotify
 app-misc/fastfetch drm elf
 app-misc/solaar appindicator libnotify
 app-shells/zsh pcre
