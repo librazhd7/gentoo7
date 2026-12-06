@@ -20,6 +20,8 @@
 # user and system packages - personal setup (@world) (cleanup by balancing globals over to 'etc/portage/make.conf'?)
 #================================================================================================
 app-admin/doas persist
+app-emulation/libvirt fuse lvm pcap
+app-emulation/qemu -vnc QEMU_SOFTMMU_TARGETS: x86_64 QEMU_USER_TARGETS: x86_64
 app-emulation/wine-staging ffmpeg
 app-emulation/winetricks gui
 app-misc/fastfetch drm elf
@@ -45,7 +47,7 @@ net-misc/sunshine cuda kde pipewire svt-av1 trayicon x264 x265
 net-print/hplip kde scanner
 sec-policy/apparmor-profiles minimal
 sys-apps/dbus apparmor audit
-sys-apps/fwupd tpm uefi
+sys-apps/fwupd gnutls tpm uefi
 sys-apps/systemd apparmor audit bpf boot cryptsetup tpm
 sys-apps/xdg-desktop-portal flatpak
 sys-auth/polkit kde
@@ -75,6 +77,3 @@ net-libs/gnutls tools pkcs11
 net-print/cups-meta -pdf
 net-print/libcupsfilters -pdf
 sys-libs/zlib minizip
-
-#app-emulation/libvirt fuse lvm numa pcap
-#app-emulation/qemu QEMU_SOFTMMU_TARGETS: x86_64 QEMU_USER_TARGETS: x86_64
